@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RADAR DE COLAPSO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="scanline-overlay"></div>
+
+  <header>
+    <div id="header-left">
+      <span class="label">SYS</span>
+      <span id="sys-id">H(z) ANALYZER — UNIT 07</span>
+    </div>
+    <div id="header-center">
+      <span id="game-title">RADAR DE COLAPSO</span>
+    </div>
+    <div id="header-right">
+      <span class="label">FASE</span>
+      <span id="phase-display">01 / 03</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- RADAR -->
+    <section id="radar-section">
+      <div id="radar-wrapper">
+        <canvas id="radar-canvas" width="500" height="500"></canvas>
+        <div id="radar-hint">Arraste os polos <span class="amber">×</span> para sintonizar</div>
+      </div>
+    </section>
+
+    <!-- PAINEL DIREITO -->
+    <section id="panel">
+
+      <div class="panel-block" id="status-block">
+        <div class="panel-label">STATUS DO SISTEMA</div>
+        <div id="status-bar-wrap">
+          <div id="status-bar"></div>
+        </div>
+        <div id="status-text">AGUARDANDO SINAL</div>
+      </div>
+
+      <div class="panel-block" id="hz-block">
+        <div class="panel-label">FUNÇÃO H(z)</div>
+        <div id="hz-display">
+          <div class="hz-line">H(z) = <span id="hz-num">P(z)</span></div>
+          <div class="hz-divider"></div>
+          <div class="hz-line" id="hz-den-wrap"><span id="hz-den">—</span></div>
+        </div>
+      </div>
+
+      <div class="panel-block" id="poles-block">
+        <div class="panel-label">SINGULARIDADES (POLOS)</div>
+        <div id="poles-list"></div>
+      </div>
+
+      <div class="panel-block" id="mission-block">
+        <div class="panel-label">MISSÃO</div>
+        <div id="mission-text"></div>
+      </div>
+
+      <div id="action-area">
+        <button id="btn-audio" class="btn">▶ ATIVAR ÁUDIO</button>
+        <button id="btn-reset" class="btn btn-dim">↺ RESETAR</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- LOG -->
+  <footer id="log-panel">
+    <div class="panel-label">LOG DE EVENTOS</div>
+    <div id="log-list"></div>
+  </footer>
+
+  <!-- OVERLAY de fase -->
+  <div id="phase-overlay" class="hidden">
+    <div id="phase-box">
+      <div id="phase-title"></div>
+      <div id="phase-body"></div>
+      <button id="phase-btn" class="btn">CONTINUAR</button>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
